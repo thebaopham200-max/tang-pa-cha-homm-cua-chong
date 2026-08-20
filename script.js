@@ -24,3 +24,30 @@ function createHeart() {
     
     setTimeout(() => { heart.remove(); }, duration * 1000);
 }
+// Hiệu ứng trái tim rơi tự động
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Rơi từ 3s - 5s
+    heart.style.fontSize = Math.random() * 15 + 15 + 'px'; // Kích thước ngẫu nhiên
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300); // Mỗi 0.3s tạo 1 trái tim
+// Logic điều khiển Slider ảnh
+let currentSlide = 0;
+
+function moveSlide(direction) {
+    const slides = document.querySelectorAll('.slide-img');
+    if (slides.length === 0) return;
+
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + direction + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+}
